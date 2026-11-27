@@ -1,0 +1,19 @@
+* { box-sizing: border-box; }
+body { margin: 0; padding: 24px; background: #f1f4f8; color: #243447; font: 16px/1.55 Arial, sans-serif; }
+.container { max-width: 900px; margin: 0 auto; padding: 28px; background: #fff; border-radius: 12px; box-shadow: 0 4px 18px #00000010; }
+h1 { color: #193653; }
+fieldset { border: 1px solid #ccd5df; border-radius: 8px; padding: 18px; margin: 22px 0; }
+legend { font-weight: 700; padding: 0 8px; }
+.field { margin: 16px 0; }
+label, .label { display: block; font-weight: 700; margin-bottom: 6px; }
+input[type=text], input[type=email], input[type=password], input[type=tel], input[type=url], input[type=number], input[type=date], input[type=datetime-local], input[type=month], input[type=time], input[type=week], input[type=search], input[type=file] { width: 100%; max-width: 560px; padding: 10px; border: 1px solid #aab6c4; border-radius: 6px; }
+input[type=checkbox], input[type=radio] { margin-right: 8px; }
+input[type=range], input[type=color] { max-width: 100%; }
+small { display: block; color: #596779; margin-top: 5px; }
+button, input[type=submit], input[type=reset] { padding: 11px 17px; border: 0; border-radius: 6px; cursor: pointer; }
+.primary { color: white; background: #1759a6; }
+.notice { background: #fff5d8; border-left: 4px solid #d69e00; padding: 12px; }
+.error { color: #b42318; }
+#status { min-height: 24px; }
+:focus-visible { outline: 3px solid #2563eb; outline-offset: 3px; }
+@media (max-width: 600px) { body { padding: 10px; } .container { padding: 16px; } }

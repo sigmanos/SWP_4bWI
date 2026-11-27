@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Sicheres Formular</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/script.js" defer></script>
+</head>
+<body>
+<main class="container">
+  <h1>Sicheres Formular – 22 HTML-Input-Typen</h1>
+  <p>Beispielprojekt mit Browser- und serverseitiger Validierung.</p>
+  <p class="notice"><strong>Hinweis:</strong> Browserprüfungen sind keine Sicherheitsgrenze. Der Server prüft alle relevanten Werte erneut.</p>
+
+  <form id="secureForm" action="/api/formular" method="post" enctype="multipart/form-data">
+    <input type="hidden" name="_csrf" id="csrf">
+
+    <fieldset><legend>Allgemeine Eingaben</legend>
+      <div class="field"><label>1. Button</label><button type="button" id="testButton">Test-Button</button></div>
+      <div class="field"><label><input type="checkbox" name="zustimmung" value="ja" required> 2. Datenschutzbedingungen akzeptieren</label></div>
+      <div class="field"><label for="farbe">3. Farbe</label><input type="color" id="farbe" name="farbe" value="#3366ff" required></div>
+      <div class="field"><label for="datum">4. Datum</label><input type="date" id="datum" name="datum" required></div>
+      <div class="field"><label for="zeitpunkt">5. Datum und Uhrzeit</label><input type="datetime-local" id="zeitpunkt" name="zeitpunkt"></div>
+      <div class="field"><label for="email">6. E-Mail</label><input type="email" id="email" name="email" maxlength="254" autocomplete="email" required></div>
+      <div class="field"><label for="datei">7. Datei (optional)</label><input type="file" id="datei" name="datei" accept=".pdf,.jpg,.jpeg,.png"><small>PDF, JPG oder PNG; maximal 5 MB. Der Server prüft den Dateiinhalt erneut.</small><p id="fileError" class="error" role="alert"></p></div>
+      <div class="field"><label>8. Hidden</label><small>Das CSRF-Token wird oben eingesetzt. Hidden-Felder sind manipulierbar und niemals vertrauenswürdig.</small></div>
+      <div class="field"><label>9. Image – grafischer Submit</label><input type="image" alt="Formular absenden" width="140" height="40" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='40'%3E%3Crect width='140' height='40' rx='6' fill='%231759a6'/%3E%3Ctext x='70' y='25' text-anchor='middle' font-size='15' fill='white'%3ESenden%3C/text%3E%3C/svg%3E"></div>
+      <div class="field"><label for="monat">10. Monat</label><input type="month" id="monat" name="monat"></div>
+      <div class="field"><label for="alter">11. Alter (18–120)</label><input type="number" id="alter" name="alter" min="18" max="120" step="1" required></div>
+    </fieldset>
+
+    <fieldset><legend>Passwort und Auswahl</legend>
+      <div class="field"><label for="passwort">12. Passwort</label><input type="password" id="passwort" name="passwort" minlength="12" maxlength="128" autocomplete="new-password" required><small>Mindestens 12 Zeichen. Der Server speichert nur einen Argon2id-Hash.</small></div>
+      <div class="field"><span class="label">13. Radio-Auswahl</span>
+        <label><input type="radio" name="auswahl" value="option1" required> Option 1</label>
+        <label><input type="radio" name="auswahl" value="option2"> Option 2</label>
+        <label><input type="radio" name="auswahl" value="option3"> Option 3</label>
+      </div>
+      <div class="field"><label for="bewertung">14. Range</label><input type="range" id="bewertung" name="bewertung" min="1" max="10" value="5"><output id="rangeValue">5</output></div>
+      <div class="field"><label>15. Reset</label><input type="reset" value="Zurücksetzen"></div>
+      <div class="field"><label for="suche">16. Search</label><input type="search" id="suche" name="suche" minlength="2" maxlength="100"></div>
+    </fieldset>
+
+    <fieldset><legend>Kontakt und weitere Eingaben</legend>
+      <div class="field"><label for="telefon">18. Telefon</label><input type="tel" id="telefon" name="telefon" maxlength="30" autocomplete="tel"></div>
+      <div class="field"><label for="name">19. Name</label><input type="text" id="name" name="name" minlength="2" maxlength="100" autocomplete="name" required></div>
+      <div class="field"><label for="uhrzeit">20. Uhrzeit</label><input type="time" id="uhrzeit" name="uhrzeit"></div>
+      <div class="field"><label for="website">21. URL</label><input type="url" id="website" name="website" maxlength="2048"></div>
+      <div class="field"><label for="kalenderwoche">22. Kalenderwoche</label><input type="week" id="kalenderwoche" name="kalenderwoche"></div>
+    </fieldset>
+
+    <div class="actions">
+      <button type="submit" class="primary">Formular absenden (17. Submit)</button>
+    </div>
+    <p id="status" role="status" aria-live="polite"></p>
+  </form>
+</main>
+</body>
+</html>
